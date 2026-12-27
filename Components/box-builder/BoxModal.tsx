@@ -39,12 +39,12 @@ function BoxForm({ box, onDone }: { box: Product; onDone: () => void }) {
               src={previewImage.url}
               alt={previewImage.altText || box.title}
               fill
-              className="bg-white object-contain"
+              className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           )}
           <p
-            className={`relative max-w-full px-6 text-center text-3xl break-words text-white ${FONT_CLASSES[font]}`}
+            className={`relative max-w-full px-12 text-center text-3xl break-words text-white [text-shadow:0_0_2px_rgb(44_36_32/0.9),0_1px_8px_rgb(44_36_32/0.65)] ${FONT_CLASSES[font]}`}
           >
             {text}
           </p>
