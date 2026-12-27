@@ -1,45 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import { useCart } from "@/app/store";
+import ProductImage from "@/Components/ProductImage";
+import { getDefaultVariant, getDisplayPrice } from "@/lib/shopify/display";
+import type { Product } from "@/lib/shopify/types";
 
-export interface CorporateGift {
-  id: number;
-  created_at: string;
-  name: string;
-  category: string;
-  description: string;
-  price: number;
-  image_url: string;
-}
-
-interface CorporateGiftCardProps {
-  gift: CorporateGift;
-}
-
-export default function CorporateGiftCard({ gift }: CorporateGiftCardProps) {
-  const { id, name, category, description, price, image_url } = gift;
+export default function CorporateGiftCard({ gift }: { gift: Product }) {
   const addItem = useCart((state) => state.addItem);
-
-  function handleAddToCart() {
-    addItem({
-      id: `corporate-${id}`,
-      title: name,
-      price,
-      imageSrc: image_url,
-    });
-  }
 
   return (
     <div className="group flex flex-col gap-4 rounded-2xl bg-white border border-[#e8e0d6] p-4 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(138,117,96,0.12)]">
       {/* Image */}
       <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#f5f3f0]">
-        <Image
-          src={image_url}
-          alt={name}
-          fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        <ProductImage
+          image={gift.featuredImage}
+          title={gift.title}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
 
         {/* Bulk badge */}
@@ -61,29 +37,30 @@ export default function CorporateGiftCard({ gift }: CorporateGiftCardProps) {
       {/* Content */}
       <div className="flex flex-col gap-2 px-1 flex-1">
         <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#a89880]">
-          {category}
+          {gift.productType}
         </span>
         <h3 className="text-[17px] font-light leading-snug text-[#2c2420] tracking-wide group-hover:text-[#8a7560] transition-colors duration-300">
-          {name}
+          {gift.title}
         </h3>
         <p className="text-sm text-[#8a7560] leading-relaxed line-clamp-2">
-          {description}
+          {gift.description}
         </p>
       </div>
 
       {/* Footer */}
       <div className="flex flex-col gap-3 border-t border-[#eee6dc] pt-3 px-1">
         <span className="text-lg font-light text-[#2c2420]">
-          ${price}
+          {getDisplayPrice(gift)}
           <span className="text-xs text-[#a89880]"> / unit</span>
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleAddToCart}
-            className="flex-1 min-w-[7rem] rounded-full bg-[#2c2420] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-[#8a7560] cursor-pointer"
+            disabled={!gift.availableForSale}
+            onClick={() => addItem(getDefaultVariant(gift).id)}
+            className="flex-1 min-w-[7rem] rounded-full bg-[#2c2420] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 enabled:hover:bg-[#8a7560] enabled:cursor-pointer disabled:opacity-50"
           >
-            Add to Cart
+            {gift.availableForSale ? "Add to Cart" : "Sold Out"}
           </button>
           <span className="flex-1 min-w-[7rem] rounded-full border border-[#d8cfc5] px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#8a7560] transition-colors duration-300 group-hover:bg-[#8a7560] group-hover:text-white group-hover:border-[#8a7560]">
             Request Quote

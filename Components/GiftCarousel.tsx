@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import { GiftCardProps } from "@/Components/GiftCard";
 import GiftCard from "@/Components/GiftCard";  
+import type { Product } from "@/lib/shopify/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface GiftCarouselProps {
-  items: GiftCardProps[];
+  items: Product[];
   /** How many cards are visible at once (desktop). Defaults to 4 */
   visibleCount?: number;
 }
@@ -91,8 +91,8 @@ export default function GiftCarousel({
       >
         {/* hide webkit scrollbar via inline style (Tailwind can't do pseudo-elements) */}
         <style>{`.gift-track::-webkit-scrollbar { display: none; }`}</style>
-        {items.map((item, i) => (
-          <GiftCard key={i} {...item} />
+        {items.map((item) => (
+          <GiftCard key={item.id} product={item} />
         ))}
       </div>
 

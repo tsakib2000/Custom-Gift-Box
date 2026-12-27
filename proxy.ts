@@ -6,6 +6,14 @@ const protectedRoutes: string[] = [];
 const authRoutes = ["/login", "/register"];
 
 export async function proxy(request: NextRequest) {
+  // Login still runs on Supabase; without its keys the shop works signed out.
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    return NextResponse.next();
+  }
+
   const { supabase, response } = createClient(request);
 
   const {

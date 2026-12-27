@@ -1,6 +1,5 @@
-import { CorporateGift } from "@/Components/CorporateGiftCard";
 import CorporateGiftSearch from "@/Components/CorporateGiftSearch";
-import getData from "@/lib/getData";
+import { getCollectionProducts } from "@/lib/shopify/products";
 
 const bulkTiers = [
   { pcs: "50–199", price: 12, perk: "Standard branding" },
@@ -9,7 +8,7 @@ const bulkTiers = [
 ];
 
 export default async function  CorporateGiftsPage () {
-  const mockGifts = await getData<CorporateGift>("Products");
+  const gifts = (await getCollectionProducts("corporate-gifts")) ?? [];
 
   return (
     <div className="w-11/12 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -29,7 +28,7 @@ export default async function  CorporateGiftsPage () {
       </div>
 
       {/* Search + Product Grid */}
-      <CorporateGiftSearch gifts={mockGifts} />
+      <CorporateGiftSearch gifts={gifts} />
 
       {/* Bulk Pricing */}
       <section className="mt-20 rounded-2xl bg-[#f5f0ea] border border-[#e8e0d6] p-8 sm:p-12">

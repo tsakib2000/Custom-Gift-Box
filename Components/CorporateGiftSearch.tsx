@@ -2,23 +2,22 @@
 
 import { useState } from "react";
 import { Search } from "lucide-react";
-import CorporateGiftCard, {
-  CorporateGift,
-} from "@/Components/CorporateGiftCard";
+import CorporateGiftCard from "@/Components/CorporateGiftCard";
+import type { Product } from "@/lib/shopify/types";
 
 interface CorporateGiftSearchProps {
-  gifts?: CorporateGift[];
+  gifts: Product[];
 }
 
-export default function CorporateGiftSearch({ gifts = [] }: CorporateGiftSearchProps) {
+export default function CorporateGiftSearch({ gifts }: CorporateGiftSearchProps) {
   const [query, setQuery] = useState("");
 
   const filtered = gifts.filter((gift) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return (
-      gift.name.toLowerCase().includes(q) ||
-      gift.category.toLowerCase().includes(q) ||
+      gift.title.toLowerCase().includes(q) ||
+      gift.productType.toLowerCase().includes(q) ||
       gift.description.toLowerCase().includes(q)
     );
   });
@@ -50,7 +49,9 @@ export default function CorporateGiftSearch({ gifts = [] }: CorporateGiftSearchP
         </div>
       ) : (
         <p className="mt-10 text-center text-[#8a7560]">
-          No gifts match &ldquo;{query}&rdquo; — try a different search.
+          {gifts.length === 0
+            ? "Our corporate collection is coming soon."
+            : `No gifts match “${query}” — try a different search.`}
         </p>
       )}
     </>

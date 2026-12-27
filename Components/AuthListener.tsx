@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { createClient } from "@/utils/supabase/client";
-import { useAuth, useCart } from "@/app/store";
+import { createClient, isSupabaseConfigured } from "@/utils/supabase/client";
+import { useAuth } from "@/app/store";
 
 export default function AuthListener() {
   useEffect(() => {
-    useCart.persist.rehydrate();
+    if (!isSupabaseConfigured) {
+      useAuth.getState().setLoading(false);
+      return;
+    }
 
     const supabase = createClient();
     let mounted = true;

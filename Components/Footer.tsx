@@ -25,7 +25,7 @@ function Footer() {
             <h3 className="font-bold mb-4 text-sm tracking-wider">QUICK LINKS</h3>
             <ul className="space-y-2.5 text-sm text-gray-300">
               <li>
-                <Link href="/buildAbox" className="hover:text-white transition-colors">
+                <Link href="/custom-box" className="hover:text-white transition-colors">
                   Build a Box
                 </Link>
               </li>
