@@ -1,14 +1,16 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import AuthShell from "@/Components/auth/AuthShell";
-import LoginForm from "@/Components/auth/LoginForm";
+import SignInPanel from "@/Components/auth/SignInPanel";
 
 export const metadata = {
   title: "Sign In — Box & tale",
   description: "Sign in to your Box & tale account",
 };
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const { next, error } = await searchParams;
+  const returnTo = typeof next === "string" ? next : undefined;
+
   return (
     <AuthShell
       title="Welcome back"
@@ -21,7 +23,7 @@ export default function LoginPage() {
         <>
           New here?
           <Link
-            href="/register"
+            href={{ pathname: "/register", query: returnTo ? { next: returnTo } : {} }}
             className="font-medium text-[#2c2420] underline-offset-4 hover:underline"
           >
             Create an account
@@ -29,9 +31,11 @@ export default function LoginPage() {
         </>
       }
     >
-      <Suspense fallback={null}>
-        <LoginForm />
-      </Suspense>
+      <SignInPanel
+        label="Sign In"
+        next={returnTo}
+        error={typeof error === "string" ? error : undefined}
+      />
     </AuthShell>
   );
 }

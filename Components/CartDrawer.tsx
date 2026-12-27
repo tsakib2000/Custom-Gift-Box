@@ -4,11 +4,18 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { Button, Drawer, useOverlayState } from "@heroui/react";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
-import { useCart } from "@/app/store";
+import { useAuth, useCart } from "@/app/store";
 import { GIFT_BOX_KEY } from "@/lib/gift-box";
 import { formatMoney } from "@/lib/shopify/display";
 import type { CartLine } from "@/lib/shopify/types";
 import CartGiftBox from "./CartGiftBox";
+
+/** Asks checkout to reuse the customer's Shopify sign-in, so their details are filled in. */
+function withSignIn(checkoutUrl: string): string {
+  const url = new URL(checkoutUrl);
+  url.searchParams.set("sso", "silent");
+  return url.href;
+}
 
 /** Splits the cart into gift boxes (by their shared code) and single products. */
 function groupLines(lines: CartLine[]) {
@@ -24,6 +31,7 @@ function groupLines(lines: CartLine[]) {
 
 export function CartDrawer() {
   const cart = useCart((state) => state.cart);
+  const signedIn = useAuth((state) => state.customer !== null);
   const pending = useCart((state) => state.pending > 0);
   const message = useCart((state) => state.message);
   const loadCart = useCart((state) => state.loadCart);
@@ -225,7 +233,7 @@ export function CartDrawer() {
                       Clear
                     </button>
                     <a
-                      href={cart.checkoutUrl}
+                      href={signedIn ? withSignIn(cart.checkoutUrl) : cart.checkoutUrl}
                       className="rounded-full bg-[#2c2420] px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#8a7560]"
                     >
                       Checkout

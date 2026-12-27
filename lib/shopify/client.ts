@@ -18,6 +18,12 @@ function requireEnv(name: string): string {
   return value;
 }
 
+export function getStoreDomain(): string {
+  return requireEnv("VITE_SHOPIFY_STORE_DOMAIN")
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
+}
+
 /** Shopify needs the buyer's IP on private-token requests for rate limits and bot protection. */
 async function getBuyerIp(): Promise<string | undefined> {
   const requestHeaders = await headers();
@@ -32,10 +38,6 @@ export async function storefront<T>(
   query: string,
   { variables, cache }: StorefrontOptions = {},
 ): Promise<T> {
-  const domain = requireEnv("VITE_SHOPIFY_STORE_DOMAIN")
-    .replace(/^https?:\/\//, "")
-    .replace(/\/+$/, "");
-
   const requestHeaders: Record<string, string> = {
     "Content-Type": "application/json",
   };
@@ -54,7 +56,7 @@ export async function storefront<T>(
   }
 
   const response = await fetch(
-    `https://${domain}/api/${API_VERSION}/graphql.json`,
+    `https://${getStoreDomain()}/api/${API_VERSION}/graphql.json`,
     {
       method: "POST",
       headers: requestHeaders,

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import AuthShell from "@/Components/auth/AuthShell";
-import RegisterForm from "@/Components/auth/RegisterForm";
+import SignInPanel from "@/Components/auth/SignInPanel";
 
 export const metadata = {
   title: "Create Account — Box & tale",
   description: "Create your Box & tale account",
 };
 
-export default function RegisterPage() {
+export default async function RegisterPage({ searchParams }: PageProps<"/register">) {
+  const { next, error } = await searchParams;
+  const returnTo = typeof next === "string" ? next : undefined;
+
   return (
     <AuthShell
       title="Create your account"
@@ -20,7 +23,7 @@ export default function RegisterPage() {
         <>
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={{ pathname: "/login", query: returnTo ? { next: returnTo } : {} }}
             className="font-medium text-[#2c2420] underline-offset-4 hover:underline"
           >
             Sign in
@@ -28,7 +31,11 @@ export default function RegisterPage() {
         </>
       }
     >
-      <RegisterForm />
+      <SignInPanel
+        label="Create Account"
+        next={returnTo}
+        error={typeof error === "string" ? error : undefined}
+      />
     </AuthShell>
   );
 }

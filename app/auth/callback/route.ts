@@ -1,19 +1,19 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { createClient } from "@/utils/supabase/server";
+import { finishLogin, getOrigin } from "@/lib/shopify/customer";
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
-  const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  const origin = getOrigin(request);
+  const { searchParams } = new URL(request.url);
 
-  if (code) {
-    const supabase = createClient(await cookies());
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      return NextResponse.redirect(`${origin}${next}`);
-    }
+  try {
+    const next = await finishLogin(
+      origin,
+      searchParams.get("code"),
+      searchParams.get("state"),
+    );
+    return NextResponse.redirect(`${origin}${next}`);
+  } catch (error) {
+    console.error("Could not finish sign-in:", error);
+    return NextResponse.redirect(`${origin}/login?error=auth`);
   }
-
-  return NextResponse.redirect(`${origin}/login?error=auth`);
 }

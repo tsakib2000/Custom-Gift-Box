@@ -1,6 +1,4 @@
 import { create } from "zustand"
-import type { User } from "@supabase/supabase-js";
-import { createClient } from "@/utils/supabase/client";
 import {
   addGiftBoxAction,
   addToCartAction,
@@ -10,8 +8,9 @@ import {
   setCartQuantityAction,
   type CartActionResult,
 } from "@/app/actions/cart";
+import { loadCustomerAction } from "@/app/actions/customer";
 import type { GiftBoxDraft } from "@/lib/gift-box";
-import type { Cart } from "@/lib/shopify/types";
+import type { Cart, Customer } from "@/lib/shopify/types";
 
 type ThemeState = {
   theme: string;
@@ -24,22 +23,19 @@ setTheme: (theme) => set({ theme })
 }))
 
 type AuthState = {
-  user: User | null;
-  loading: boolean;
-  setUser: (user: User | null) => void;
-  setLoading: (loading: boolean) => void;
-  signOut: () => Promise<void>;
+  /** Null when signed out, and until the first load finishes. */
+  customer: Customer | null;
+  loadCustomer: () => Promise<void>;
 };
 
 export const useAuth = create<AuthState>((set) => ({
-  user: null,
-  loading: true,
-  setUser: (user) => set({ user }),
-  setLoading: (loading) => set({ loading }),
-  signOut: async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    set({ user: null });
+  customer: null,
+  loadCustomer: async () => {
+    try {
+      set({ customer: await loadCustomerAction() });
+    } catch {
+      // Offline: keep showing what we had.
+    }
   },
 }));
 

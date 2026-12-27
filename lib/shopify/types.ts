@@ -76,3 +76,10 @@ export interface CartResult {
   cart: Cart;
   warnings: CartWarning[];
 }
+
+export interface Customer {
+  name: string;
+  email: string;
+  /** Shopify's page with the customer's orders and details. */
+  accountUrl: string;
+}

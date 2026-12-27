@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,16 +20,10 @@ function NavigationBar() {
   const theme = useTheme((state) => state.theme);
   console.log("Current theme:", theme); // Log the current theme to the console
   const pathname = usePathname();
-  const router = useRouter();
-  const user = useAuth((state) => state.user);
-  const loading = useAuth((state) => state.loading);
-  const signOut = useAuth((state) => state.signOut);
+  const customer = useAuth((state) => state.customer);
+  const signOutForm = useRef<HTMLFormElement>(null);
+  const returnTo = `?next=${encodeURIComponent(pathname)}`;
   const isHome = pathname === "/";
-
-  async function handleSignOut() {
-    await signOut();
-    router.refresh();
-  }
 
   const menuLinks = [
     {
@@ -70,7 +65,7 @@ function NavigationBar() {
 
         <div className="">
           <ul className="flex gap-7 *:text-white font-light w-full justify-end mb-2">
-            {!loading && user ? (
+            {customer ? (
               <li>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -78,32 +73,35 @@ function NavigationBar() {
                       type="button"
                       className="max-w-[10rem] truncate uppercase tracking-[0.1em] transition hover:opacity-80"
                     >
-                      {user.user_metadata?.full_name ??
-                        user.user_metadata?.name ??
-                        user.email}
+                      {customer.name}
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-white mr-1.5" align="end">
-                    <DropdownMenuLabel className="text-xs uppercase tracking-[0.14em] text-[#8a7560]">
-                      {user.email}
+                  <DropdownMenuContent className="w-60 bg-white mr-1.5" align="end">
+                    <DropdownMenuLabel className="truncate text-xs text-[#8a7560]">
+                      {customer.email}
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild className="cursor-pointer focus:bg-gray-100">
+                      <a href={customer.accountUrl}>My orders</a>
+                    </DropdownMenuItem>
                     <DropdownMenuItem
                       className="cursor-pointer text-[#b4534a] focus:bg-gray-100"
-                      onSelect={handleSignOut}
+                      onSelect={() => signOutForm.current?.requestSubmit()}
                     >
                       Sign out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                {/* Outside the menu, which is removed from the page as it closes. */}
+                <form ref={signOutForm} action="/auth/logout" method="post" />
               </li>
             ) : (
               <>
                 <li>
-                  <Link href={"/login"}>Login</Link>
+                  <Link href={`/login${returnTo}`}>Login</Link>
                 </li>
                 <li>
-                  <Link href={"/register"}>Register</Link>
+                  <Link href={`/register${returnTo}`}>Register</Link>
                 </li>
               </>
             )}
