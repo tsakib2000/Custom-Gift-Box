@@ -15,8 +15,8 @@ database.
   3. Choose a card and write a message.
   4. Review everything and add it to the cart as one gift box.
 - **Gifts** (`/gifts`): gifts sold on their own.
-- **Corporate Gifts** (`/corporateGifts`): shows "coming soon" until the
-  `corporate-gifts` collection exists in Shopify.
+- **Corporate Gifts** (`/corporateGifts`): the products in the `corporate-gifts`
+  collection, at their normal prices.
 - **Cart**: a Shopify cart that links to Shopify's checkout.
 - **Accounts** (`/login`, `/register`): customers sign in on Shopify's page with a
   code sent by email. There are no passwords, and a new customer's account is
@@ -24,9 +24,9 @@ database.
 
 ### Not built yet
 
-- The Premade, Blog and About Us pages. They are in the menu but lead to a 404.
+- The Premade, Blog and About Us pages. Their links are hidden until the pages exist.
 - Photo uploads on gifts and cards.
-- Real delivery text: the banners still mention Indonesia and IDR.
+- Real delivery text: the site makes no delivery promises until the real terms are known.
 
 ## Tech stack
 

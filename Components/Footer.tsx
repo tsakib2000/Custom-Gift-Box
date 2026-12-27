@@ -30,23 +30,8 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/premade" className="hover:text-white transition-colors">
-                  Premade
-                </Link>
-              </li>
-              <li>
                 <Link href="/corporateGifts" className="hover:text-white transition-colors">
                   Corporate Gifts
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-white transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/aboutUs" className="hover:text-white transition-colors">
-                  About Us
                 </Link>
               </li>
             </ul>
@@ -56,8 +41,6 @@ function Footer() {
             <h3 className="font-bold mb-4 text-sm tracking-wider">CONTACT</h3>
             <ul className="space-y-2.5 text-sm text-gray-300">
               <li>info@customgiftbox.com</li>
-              <li>+62 123 4567 890</li>
-              <li>Jakarta, Indonesia</li>
             </ul>
           </div>
 

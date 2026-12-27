@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 interface BannerProps {
   reverse?: boolean
 }
@@ -7,8 +8,8 @@ function Banner({ reverse = false }: BannerProps) {
   return (
 <section className="grid min-h-screen lg:grid-cols-2 w-11/12 mx-auto ">
   <div className={`bg-[#d9cbbf] flex items-center px-8 md:px-16 lg:px-24 ${reverse ? "lg:order-2" : "lg:order-1"}`}>
-    <div className="max-w-xl text-white">
-      <p className="mb-4 text-sm font-medium tracking-widest uppercase">
+    <div className="max-w-xl text-[#2c2420]">
+      <p className="mb-4 text-sm font-semibold tracking-widest uppercase text-[#5c4a3d]">
         Step 1
       </p>
 
@@ -16,15 +17,15 @@ function Banner({ reverse = false }: BannerProps) {
         Choose The Gift Box
       </h1>
 
-      <p className="mt-6 text-lg text-white/80 leading-relaxed">
+      <p className="mt-6 text-lg text-[#5c4a3d] leading-relaxed">
         Start with the box — your blank canvas to tell a story.
         Pick the size, choose the color, make it yours.
         Then add their name, because the little details make it unforgettable.
       </p>
 
-      <button className="my-8 rounded-full border border-white px-8 py-3 text-sm font-semibold uppercase tracking-wide transition hover:bg-white hover:text-[#d9cbbf]">
+      <Link href="/custom-box" className="my-8 inline-block rounded-full bg-[#2c2420] px-8 py-3 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#5c4a3d]">
         Build A Box
-      </button>
+      </Link>
     </div>
   </div>
 

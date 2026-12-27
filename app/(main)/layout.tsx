@@ -10,7 +10,9 @@ export default function MainLayout({
   return (
     <>
       <Anouncement />
-      <NavigationBar />
+      <div className="relative">
+        <NavigationBar />
+      </div>
       <main className="flex-1">{children}</main>
       <Footer />
     </>

@@ -18,11 +18,6 @@ export default function CorporateGiftCard({ gift }: { gift: Product }) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
 
-        {/* Bulk badge */}
-        <span className="absolute top-3 left-3 rounded-full bg-white/85 backdrop-blur-sm px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8a7560]">
-          Bulk pricing
-        </span>
-
         {/* Watermark */}
         <div className="absolute bottom-3 right-3 bg-white/80 backdrop-blur-sm rounded-md px-2 py-1 flex flex-col items-center leading-none select-none pointer-events-none">
           <span className="text-[8px] font-semibold tracking-widest text-[#8a7560] uppercase">
@@ -62,9 +57,6 @@ export default function CorporateGiftCard({ gift }: { gift: Product }) {
           >
             {gift.availableForSale ? "Add to Cart" : "Sold Out"}
           </button>
-          <span className="flex-1 min-w-[7rem] rounded-full border border-[#d8cfc5] px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#8a7560] transition-colors duration-300 group-hover:bg-[#8a7560] group-hover:text-white group-hover:border-[#8a7560]">
-            Request Quote
-          </span>
         </div>
       </div>
     </div>

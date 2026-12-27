@@ -31,20 +31,8 @@ function NavigationBar() {
       link: "custom-box",
     },
     {
-      name: "PREMADE",
-      link: "premade",
-    },
-    {
       name: "CORPORATE GIFTS",
       link: "corporateGifts",
-    },
-    {
-      name: "BLOG",
-      link: "blog",
-    },
-    {
-      name: "ABOUT US",
-      link: "aboutUs",
     },
   ];
 
@@ -52,7 +40,7 @@ function NavigationBar() {
     <div
       className={`${
         isHome
-          ? "bg-transparent absolute top-[130.5px] left-1/2 -translate-x-1/2 w-11/12 mx-auto"
+          ? "bg-transparent absolute top-6 left-1/2 -translate-x-1/2 w-11/12 mx-auto"
           : "bg-[#a3907a] relative w-full"
       }`}
     >
