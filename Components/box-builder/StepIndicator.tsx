@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { notifyWarning } from "@/lib/notify";
 import { useBuilder } from "./BuilderProvider";
-import { STEPS, canOpenStep } from "./steps";
+import { STEPS, STEP_HINTS, canOpenStep, getFirstOpenStep } from "./steps";
 
 export default function StepIndicator() {
   const pathname = usePathname();
@@ -11,7 +12,7 @@ export default function StepIndicator() {
   const current = STEPS.findIndex((s) => s.href === pathname);
 
   return (
-    <nav aria-label="Build a box steps" className="mb-10 border-t-2 border-[#8a7560] pt-4">
+    <nav aria-label="Build a box steps" className="mb-12">
       <ol className="grid grid-cols-4 gap-2">
         {STEPS.map((step, index) => {
           const content = (
@@ -20,7 +21,7 @@ export default function StepIndicator() {
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
                   index === current
                     ? "border-[#8a7560] bg-[#8a7560] text-white"
-                    : "border-[#d8cfc5] text-[#8a7560]"
+                    : "border-[#d8cfc5] text-[#6b5847]"
                 }`}
               >
                 {index + 1}
@@ -29,7 +30,7 @@ export default function StepIndicator() {
             </>
           );
           const layout =
-            "flex flex-col items-center justify-center gap-2 text-center text-[#8a7560] sm:flex-row";
+            "flex flex-col items-center justify-center gap-2 text-center text-[#6b5847] sm:flex-row";
           return (
             <li key={step.href}>
               {canOpenStep(index, giftBox) ? (
@@ -41,9 +42,14 @@ export default function StepIndicator() {
                   {content}
                 </Link>
               ) : (
-                <span aria-disabled="true" className={`${layout} opacity-50`}>
+                <button
+                  type="button"
+                  aria-disabled="true"
+                  onClick={() => notifyWarning(STEP_HINTS[getFirstOpenStep(giftBox)])}
+                  className={`${layout} w-full cursor-pointer opacity-50`}
+                >
                   {content}
-                </span>
+                </button>
               )}
             </li>
           );

@@ -90,10 +90,31 @@ export function resolveGiftBox(draft: GiftBoxDraft, catalog: Catalog): GiftBox {
   };
 }
 
+/**
+ * Boxes of the smallest size that still fits the chosen gifts, in every colour.
+ * Empty when the current box is already the best fit, or a smaller one costs more.
+ */
+export function getSmallerBoxes(giftBox: GiftBox, catalog: Catalog): Product[] {
+  const { box, gifts, used, capacity } = giftBox;
+  if (!box || gifts.length === 0) return [];
+
+  const price = (p: Product) => Number(getDefaultVariant(p).price.amount);
+  const fitting = catalog.boxes.filter(
+    (b) =>
+      b.availableForSale &&
+      getCapacity(b) >= used &&
+      getCapacity(b) < capacity &&
+      price(b) <= price(box),
+  );
+  const smallest = Math.min(...fitting.map(getCapacity));
+  return fitting.filter((b) => getCapacity(b) === smallest);
+}
+
 /** Returns why the gift box can't be ordered, or null when it is complete. */
 export function getProblem(draft: GiftBoxDraft, giftBox: GiftBox): string | null {
   if (!draft.box) return "Choose a box first.";
   if (!giftBox.box) return "That box is no longer available. Please choose another.";
+  if (draft.gifts.length === 0) return "Add at least one gift.";
   if (giftBox.gifts.length !== draft.gifts.length)
     return "Some gifts are no longer available. Please check your items.";
   if (draft.gifts.some((g) => !Number.isInteger(g.quantity) || g.quantity < 1))

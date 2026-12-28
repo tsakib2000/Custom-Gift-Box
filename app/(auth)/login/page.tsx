@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       }}
       footer={
         <>
-          New here?
+          New here?{" "}
           <Link
             href={{ pathname: "/register", query: returnTo ? { next: returnTo } : {} }}
             className="font-medium text-[#2c2420] underline-offset-4 hover:underline"

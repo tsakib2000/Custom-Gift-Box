@@ -10,7 +10,7 @@ import { getDisplayPrice } from "@/lib/shopify/display";
 import type { Product } from "@/lib/shopify/types";
 import CustomizeModal, { ModalLayout } from "./CustomizeModal";
 import { FONT_CLASSES } from "./fonts";
-import { field, outlineButton } from "./styles";
+import { field, solidButton } from "./styles";
 
 function BoxForm({ box, onDone }: { box: Product; onDone: () => void }) {
   const chosen = useBoxDraft((state) => state.box);
@@ -53,7 +53,7 @@ function BoxForm({ box, onDone }: { box: Product; onDone: () => void }) {
     >
       <form onSubmit={handleSubmit} className="flex h-full flex-col justify-between gap-5 text-center">
         <div>
-          <h2 className="font-serif text-xl leading-tight text-[#8a7560] md:text-2xl">
+          <h2 className="text-xl leading-tight text-[#6b5847] md:text-2xl">
             {box.title}
           </h2>
           <p className="mt-1 text-base font-bold text-[#2c2420]">{getDisplayPrice(box)}</p>
@@ -99,7 +99,7 @@ function BoxForm({ box, onDone }: { box: Product; onDone: () => void }) {
           </div>
         </fieldset>
 
-        <button type="submit" className={outlineButton}>
+        <button type="submit" className={solidButton}>
           Use This Box
         </button>
       </form>

@@ -1,4 +1,3 @@
-import Anouncement from "@/Components/anouncement";
 import NavigationBar from "@/Components/Navigation";
 import Footer from "@/Components/Footer";
 
@@ -9,10 +8,7 @@ export default function MainLayout({
 }>) {
   return (
     <>
-      <Anouncement />
-      <div className="relative">
-        <NavigationBar />
-      </div>
+      <NavigationBar />
       <main className="flex-1">{children}</main>
       <Footer />
     </>

@@ -28,8 +28,8 @@ function GiftCard({ gift }: { gift: Product }) {
   );
 
   return (
-    <li className="group flex flex-col gap-3 rounded-2xl border border-[#e8e0d6] bg-white p-4">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#f5f3f0]">
+    <li className="group flex flex-col gap-3">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-[#f5f3f0]">
         <ProductImage
           image={gift.featuredImage}
           title={gift.title}
@@ -37,8 +37,8 @@ function GiftCard({ gift }: { gift: Product }) {
         />
       </div>
       <div className="flex-1">
-        <h2 className="text-[17px] font-light text-[#2c2420]">{gift.title}</h2>
-        <p className="text-xs text-[#8a7560]">
+        <h2 className="text-base text-[#2c2420]">{gift.title}</h2>
+        <p className="text-xs text-[#6b5847]">
           {gift.productType && `${gift.productType} · `}
           {size} {size === 1 ? "space" : "spaces"}
         </p>
@@ -59,7 +59,7 @@ function GiftCard({ gift }: { gift: Product }) {
         </select>
       )}
       <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
-        <span className="text-lg font-light text-[#2c2420]">{formatMoney(variant.price)}</span>
+        <span className="text-lg text-[#2c2420]">{formatMoney(variant.price)}</span>
         {quantity > 0 ? (
           <QuantityControl
             label={gift.title}
@@ -68,7 +68,7 @@ function GiftCard({ gift }: { gift: Product }) {
             onChange={(q) => setGift(variant.id, q)}
           />
         ) : !variant.availableForSale ? (
-          <span className="text-sm text-[#a89880]">Sold out</span>
+          <span className="text-sm text-[#7a6856]">Sold out</span>
         ) : fits ? (
           <button
             type="button"
@@ -80,7 +80,7 @@ function GiftCard({ gift }: { gift: Product }) {
         ) : canUpgrade ? (
           <Link
             href="/custom-box"
-            className="rounded-full border border-dashed border-[#8a7560] px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#8a7560] transition hover:bg-[#f0ebe3]"
+            className="rounded-full border border-dashed border-[#8a7560] px-4 py-2 text-xs font-medium text-[#6b5847] transition hover:bg-[#f0ebe3]"
           >
             Upgrade Box
           </Link>
@@ -146,14 +146,14 @@ export default function GiftStep() {
               className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs transition-colors ${
                 c === category
                   ? "border-transparent bg-[#8a7560] text-white"
-                  : "border-[#d8cfc5] text-[#8a7560] hover:bg-[#f0ebe3]"
+                  : "border-[#d8cfc5] text-[#6b5847] hover:bg-[#f0ebe3]"
               }`}
             >
               {c ?? "All"}
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-xs text-[#8a7560]">
+        <label className="flex items-center gap-2 text-xs text-[#6b5847]">
           Sort by
           <select
             value={sort}
@@ -170,7 +170,7 @@ export default function GiftStep() {
       </div>
 
       {gifts.length === 0 ? (
-        <p className="text-center text-[#8a7560]">Our gifts are coming soon.</p>
+        <p className="text-center text-[#6b5847]">Our gifts are coming soon.</p>
       ) : (
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gifts.map((gift) => (

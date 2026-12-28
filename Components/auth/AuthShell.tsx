@@ -35,19 +35,14 @@ export default function AuthShell({
             href="/"
             className="inline-flex items-center gap-2.5 text-white/90 transition hover:text-white"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-[10px] font-semibold tracking-[0.2em]">
-              B
-            </span>
-            <span className="text-sm font-medium tracking-[0.22em] uppercase">
-              Box &amp; tale
-            </span>
+            <Image src="/logo_white.png" alt="Box & tale home" width={72} height={72} />
           </Link>
 
           <figure className="max-w-md">
-            <blockquote className="text-2xl leading-snug font-light tracking-wide text-white">
+            <blockquote className="text-2xl leading-snug text-white">
               {quote.text}
             </blockquote>
-            <figcaption className="mt-4 text-xs uppercase tracking-[0.2em] text-white/55">
+            <figcaption className="mt-4 text-xs text-white/55">
               {quote.author}
             </figcaption>
           </figure>
@@ -55,32 +50,33 @@ export default function AuthShell({
       </aside>
 
       {/* Right — form */}
-      <section className="flex items-center justify-center bg-[#faf8f2] px-6 py-14 sm:px-10">
+      <section className="flex items-center justify-center bg-white px-6 py-14 sm:px-10">
         <div className="w-full max-w-[26rem]">
           <Link
             href="/"
             className="mb-10 inline-flex items-center gap-2.5 text-[#2c2420] lg:hidden"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d8cfc5] text-[10px] font-semibold tracking-[0.2em]">
-              B
-            </span>
-            <span className="text-sm font-medium tracking-[0.22em] uppercase">
-              Box &amp; tale
-            </span>
+            <Image
+              src="/logo_white.png"
+              alt="Box & tale home"
+              width={72}
+              height={72}
+              className="brightness-0"
+            />
           </Link>
 
           <header className="mb-8">
-            <h1 className="text-3xl sm:text-4xl font-light tracking-wide text-[#2c2420]">
+            <h1 className="text-3xl sm:text-4xl text-[#2c2420]">
               {title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#8a7560]">
+            <p className="mt-3 text-sm leading-relaxed text-[#6b5847]">
               {subtitle}
             </p>
           </header>
 
           {children}
 
-          <div className="mt-8 text-center text-sm text-[#8a7560]">{footer}</div>
+          <div className="mt-8 text-center text-sm text-[#6b5847]">{footer}</div>
         </div>
       </section>
     </div>

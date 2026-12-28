@@ -4,6 +4,7 @@ export function formatMoney({ amount, currencyCode }: Money): string {
   return new Intl.NumberFormat("en", {
     style: "currency",
     currency: currencyCode,
+    trailingZeroDisplay: "stripIfInteger",
   }).format(Number(amount));
 }
 

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,115 +13,112 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
 import { CartDrawer } from "./CartDrawer";
-import { useTheme, useAuth } from "@/app/store";
+import { useAuth } from "@/app/store";
 
-function NavigationBar() {
-  const theme = useTheme((state) => state.theme);
-  console.log("Current theme:", theme); // Log the current theme to the console
+const menuLinks = [
+  { name: "Build a box", href: "/custom-box" },
+  { name: "Gifts", href: "/gifts" },
+  { name: "Corporate gifts", href: "/corporateGifts" },
+  { name: "How it works", href: "/how-it-works" },
+];
+
+const menuItem = "cursor-pointer py-2 text-base focus:bg-[#f5f3f0]";
+
+export default function NavigationBar() {
   const pathname = usePathname();
   const customer = useAuth((state) => state.customer);
   const signOutForm = useRef<HTMLFormElement>(null);
-  const returnTo = `?next=${encodeURIComponent(pathname)}`;
+  const loginHref = `/login?next=${encodeURIComponent(pathname)}`;
   const isHome = pathname === "/";
 
-  const menuLinks = [
-    {
-      name: "BUILD A BOX",
-      link: "custom-box",
-    },
-    {
-      name: "CORPORATE GIFTS",
-      link: "corporateGifts",
-    },
-  ];
-
   return (
-    <div
-      className={`${
+    <header
+      className={
         isHome
-          ? "bg-transparent absolute top-6 left-1/2 -translate-x-1/2 w-11/12 mx-auto"
-          : "bg-[#a3907a] relative w-full"
-      }`}
+          ? "absolute inset-x-0 top-0 z-30 text-white"
+          : "border-b border-[#eee6dc] bg-white text-[#2c2420]"
+      }
     >
-      <div className="flex justify-between items-center py-2.5 w-11/12 mx-auto">
-        <div>
-          <Link href={"/"}>
-            <Image width={80} height={80} src="/logo_white.png" alt="logo" />
-          </Link>
-        </div>
+      <div className={`mx-auto flex w-11/12 items-center gap-8 py-3 ${isHome ? "" : "max-w-7xl"}`}>
+        <Link href="/" className="shrink-0">
+          <Image
+            width={64}
+            height={64}
+            src="/logo_white.png"
+            alt="Box & tale home"
+            className={isHome ? "" : "brightness-0"}
+          />
+        </Link>
 
-        <div className="">
-          <ul className="flex gap-7 *:text-white font-light w-full justify-end mb-2">
-            {customer ? (
-              <li>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      className="max-w-[10rem] truncate uppercase tracking-[0.1em] transition hover:opacity-80"
-                    >
-                      {customer.name}
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-60 bg-white mr-1.5" align="end">
-                    <DropdownMenuLabel className="truncate text-xs text-[#8a7560]">
-                      {customer.email}
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild className="cursor-pointer focus:bg-gray-100">
-                      <a href={customer.accountUrl}>My orders</a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      className="cursor-pointer text-[#b4534a] focus:bg-gray-100"
-                      onSelect={() => signOutForm.current?.requestSubmit()}
-                    >
-                      Sign out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                {/* Outside the menu, which is removed from the page as it closes. */}
-                <form ref={signOutForm} action="/auth/logout" method="post" />
-              </li>
-            ) : (
-              <>
-                <li>
-                  <Link href={`/login${returnTo}`}>Login</Link>
-                </li>
-                <li>
-                  <Link href={`/register${returnTo}`}>Register</Link>
-                </li>
-              </>
-            )}
-            <li><CartDrawer/></li>
-          </ul>
-          <ul className="hidden md:flex gap-4 text-white font-bold">
-            {menuLinks.map((link) => (
-              <li key={link.link}>
-                <Link href={`/${link.link}`}>{link.name}</Link>
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex gap-7">
+            {menuLinks.map(({ name, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={pathname.startsWith(href) ? "page" : undefined}
+                  className="underline-offset-8 hover:underline aria-[current=page]:underline"
+                >
+                  {name}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div className="block md:hidden">
+        <div className="ml-auto flex items-center gap-6">
+          {customer ? (
+            <>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button type="button" className="max-w-[10rem] cursor-pointer truncate">
+                    {customer.name}
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-60 bg-white" align="end">
+                  <DropdownMenuLabel className="truncate text-sm text-[#6b5847]">
+                    {customer.email}
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild className={menuItem}>
+                    <a href={customer.accountUrl}>My orders</a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className={`${menuItem} text-[#b4534a]`}
+                    onSelect={() => signOutForm.current?.requestSubmit()}
+                  >
+                    Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              {/* Outside the menu, which is removed from the page as it closes. */}
+              <form ref={signOutForm} action="/auth/logout" method="post" className="hidden" />
+            </>
+          ) : (
+            <Link href={loginHref} className="underline-offset-8 hover:underline">
+              Sign in
+            </Link>
+          )}
+
+          <CartDrawer />
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="bg-[#262626] text-white">Menu</Button>
+              <button type="button" aria-label="Menu" className="cursor-pointer p-1 md:hidden">
+                <Menu size={24} strokeWidth={1.6} />
+              </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-white mr-1.5">
-              {menuLinks.map((link) => (
-                <DropdownMenuItem key={link.link} className="hover:bg-gray-200">
-                  <Link href={`/${link.link}`}>{link.name}</Link>
+            <DropdownMenuContent className="w-56 bg-white" align="end">
+              {menuLinks.map(({ name, href }) => (
+                <DropdownMenuItem key={href} asChild className={menuItem}>
+                  <Link href={href}>{name}</Link>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
-
-export default NavigationBar;

@@ -1,49 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Button } from "./ui/button";
 
-
-function Hero() {
+export default function Hero() {
   return (
-    <div
-      className="
-        h-screen
-        bg-[url('/hero.webp')]
-        bg-cover
-        bg-center
-        bg-no-repeat
-        flex
-        items-center
-        justify-between
-      "
-    >
-      <div
-        className="
-        flex
-        items-center
-        justify-between
-        w-11/12 mx-auto"
-      >
-        <div></div>
-        <div className="mt-10">
-          <p className="text-white text-2xl mt-8 font-light">Personalized Gifts</p>
-          <h1 className="text-5xl text-white mt-2">
-            Choose The Box, <br /> Gift Items, & <br /> Greeting Card
+    <section className="relative flex h-svh min-h-[600px] items-end bg-[#2c2420] text-white lg:items-center">
+      <Image
+        src="/hero.webp"
+        alt="Gift boxes in several colours, each with a different name on the lid"
+        fill
+        preload
+        sizes="100vw"
+        className="object-cover object-[30%_center] lg:object-center"
+      />
+      {/* Keeps the text readable over the photo. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1d1512] via-[#1d1512]/60 to-[#1d1512]/40 lg:bg-gradient-to-l lg:from-[#1d1512]/90 lg:via-[#1d1512]/20 lg:to-transparent" />
+
+      <div className="relative mx-auto w-11/12 pb-14 lg:pb-0">
+        <div className="lg:ml-auto lg:w-[30%] lg:min-w-[21rem]">
+          <h1 className="text-5xl leading-[1.08] xl:text-6xl">
+            A gift box with their name on it
           </h1>
-          <div className="flex flex-col gap-4 mt-2">
-            <Button
-              className="border-white bg-transparent rounded-4xl text-white text-2xl p-6"
+          <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/85">
+            Choose the box, fill it with gifts and write the card.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/custom-box"
+              className="rounded-full bg-white px-7 py-3 font-medium text-[#2c2420] transition-colors hover:bg-[#d9cbbf]"
             >
-            <Link href={'/custom-box'}> Custom a Gift</Link>
-            </Button>
-            <Button className="border-white bg-transparent rounded-4xl text-white text-2xl p-6">
-                <Link href={'/corporateGifts'}>Corporate Gifts</Link>
-              
-            </Button>
+              Build a box
+            </Link>
+            <Link
+              href="/gifts"
+              className="rounded-full border border-white/70 px-7 py-3 font-medium transition-colors hover:bg-white/15"
+            >
+              Browse gifts
+            </Link>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Hero;

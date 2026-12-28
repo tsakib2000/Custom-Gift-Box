@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Marcellus } from "next/font/google";
 import QueryProvider from "@/Components/QueryProvider";
 import AuthListener from "@/Components/AuthListener";
+import Toaster from "@/Components/Toaster";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
+const display = Marcellus({ variable: "--font-display", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: "Clone Box & Tale",
-  description: "Create your own customized gift box for your loved ones.",
+  title: "Box & tale: custom gift boxes",
+  description: "Build a gift box with their name on it. Choose the box, the gifts and the card.",
 };
 
 export default function RootLayout({
@@ -27,12 +21,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <QueryProvider>
           <AuthListener />
           {children}
+          <Toaster />
         </QueryProvider>
       </body>
     </html>

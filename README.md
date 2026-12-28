@@ -12,12 +12,20 @@ database.
 - **Build a Box** (`/custom-box`): a four-step wizard.
   1. Choose a box and personalise it with up to 30 characters in one of five fonts.
   2. Choose gifts. Each gift takes up space, and a box can't be overfilled.
+     At least one gift is needed.
   3. Choose a card and write a message.
   4. Review everything and add it to the cart as one gift box.
+
+  Each step stays locked until the one before it has something chosen. Clicking a
+  locked step says what is missing. If the gifts would fit in a smaller box, the card
+  and review steps suggest one.
 - **Gifts** (`/gifts`): gifts sold on their own.
 - **Corporate Gifts** (`/corporateGifts`): the products in the `corporate-gifts`
   collection, at their normal prices.
+- **How It Works** (`/how-it-works`): the four steps and common questions.
+- **Homepage**: visitors can type a name and see it on a box before they start.
 - **Cart**: a Shopify cart that links to Shopify's checkout.
+- **Messages**: errors and warnings appear as toasts (`lib/notify.ts`).
 - **Accounts** (`/login`, `/register`): customers sign in on Shopify's page with a
   code sent by email. There are no passwords, and a new customer's account is
   created the first time they sign in.

@@ -21,7 +21,7 @@ export default function SignInPanel({ label, next, error }: SignInPanelProps) {
           {ERRORS[error] ?? ERRORS.auth}
         </p>
       )}
-      <p className="text-sm leading-relaxed text-[#8a7560]">
+      <p className="text-sm leading-relaxed text-[#6b5847]">
         No password needed. Enter your email on the next page and we&apos;ll send
         you a code.
       </p>
@@ -30,7 +30,7 @@ export default function SignInPanel({ label, next, error }: SignInPanelProps) {
         {next && <input type="hidden" name="next" value={next} />}
         <button
           type="submit"
-          className="h-11 w-full cursor-pointer rounded-full bg-[#2c2420] text-sm font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#8a7560]"
+          className="h-11 w-full cursor-pointer rounded-full bg-[#2c2420] text-sm font-semibold text-white transition hover:bg-[#5c4a3d]"
         >
           {label}
         </button>

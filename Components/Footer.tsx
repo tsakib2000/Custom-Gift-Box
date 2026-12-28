@@ -1,79 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
-function Footer() {
+
+const shop = [
+  { name: "Build a box", href: "/custom-box" },
+  { name: "Gifts", href: "/gifts" },
+  { name: "Corporate gifts", href: "/corporateGifts" },
+];
+
+const help = [
+  { name: "How it works", href: "/how-it-works" },
+  { name: "Common questions", href: "/how-it-works#questions" },
+  { name: "Sign in", href: "/login" },
+];
+
+function LinkList({ title, links }: { title: string; links: typeof shop }) {
   return (
-    <footer className="bg-[#262626] text-white">
-      <div className="w-11/12 mx-auto py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <Link href="/">
-              <Image
-              
-                width={80}
-                height={80}
-                src="/logo_white.png"
-                alt="logo"
-              />
+    <nav aria-label={title}>
+      <p className="font-medium">{title}</p>
+      <ul className="mt-4 space-y-3 text-white/75">
+        {links.map(({ name, href }) => (
+          <li key={href}>
+            <Link href={href} className="transition-colors hover:text-white">
+              {name}
             </Link>
-            <p className="text-sm text-gray-300 mt-4 leading-relaxed">
-              Custom gift boxes for every occasion. Make every moment special
-              with our handcrafted gift boxes.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-bold mb-4 text-sm tracking-wider">QUICK LINKS</h3>
-            <ul className="space-y-2.5 text-sm text-gray-300">
-              <li>
-                <Link href="/custom-box" className="hover:text-white transition-colors">
-                  Build a Box
-                </Link>
-              </li>
-              <li>
-                <Link href="/corporateGifts" className="hover:text-white transition-colors">
-                  Corporate Gifts
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold mb-4 text-sm tracking-wider">CONTACT</h3>
-            <ul className="space-y-2.5 text-sm text-gray-300">
-              <li>info@customgiftbox.com</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold mb-4 text-sm tracking-wider">FOLLOW US</h3>
-            <ul className="space-y-2.5 text-sm text-gray-300">
-              <li>
-                <span className="hover:text-white transition-colors cursor-pointer">
-                  Instagram
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-white transition-colors cursor-pointer">
-                  Facebook
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-white transition-colors cursor-pointer">
-                  Twitter
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="w-11/12 mx-auto py-4 text-center text-sm text-gray-400">
-          &copy; {new Date().getFullYear()} Custom Gift Box. All rights reserved.
-        </div>
-      </div>
-    </footer>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
-export default Footer;
+export default function Footer() {
+  return (
+    <footer className="bg-[#2c2420] text-white">
+      <div className="mx-auto grid w-11/12 max-w-7xl grid-cols-2 gap-10 py-14 md:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
+          <Link href="/">
+            <Image width={72} height={72} src="/logo_white.png" alt="Box & tale home" />
+          </Link>
+          <p className="mt-4 max-w-xs leading-relaxed text-white/75">
+            Gift boxes made for one person, with their name on the lid.
+          </p>
+        </div>
+        <LinkList title="Shop" links={shop} />
+        <LinkList title="Help" links={help} />
+        <div className="col-span-2 md:col-span-1">
+          <p className="font-medium">Contact</p>
+          <a
+            href="mailto:info@customgiftbox.com"
+            className="mt-4 inline-block text-white/75 transition-colors hover:text-white"
+          >
+            info@customgiftbox.com
+          </a>
+        </div>
+      </div>
+      <p className="mx-auto w-11/12 max-w-7xl border-t border-white/15 py-5 text-sm text-white/65">
+        &copy; {new Date().getFullYear()} Custom Gift Box
+      </p>
+    </footer>
+  );
+}

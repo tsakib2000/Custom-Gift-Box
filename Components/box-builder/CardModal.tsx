@@ -8,7 +8,7 @@ import { CARD_MESSAGE_MAX, CARD_NAME_MAX } from "@/lib/gift-box";
 import { getDisplayPrice } from "@/lib/shopify/display";
 import type { Product } from "@/lib/shopify/types";
 import CustomizeModal, { ModalLayout } from "./CustomizeModal";
-import { field, outlineButton } from "./styles";
+import { field, solidButton } from "./styles";
 
 function CardForm({ card, onDone }: { card: Product; onDone: () => void }) {
   const chosen = useBoxDraft((state) => state.card);
@@ -47,7 +47,7 @@ function CardForm({ card, onDone }: { card: Product; onDone: () => void }) {
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="text-center">
-          <h2 className="font-serif text-xl text-[#8a7560] md:text-2xl">{card.title}</h2>
+          <h2 className="text-xl text-[#6b5847] md:text-2xl">{card.title}</h2>
           <p className="mt-1 text-base font-bold text-[#2c2420]">{getDisplayPrice(card)}</p>
         </div>
         <label className="flex flex-col gap-1 text-xs font-semibold text-gray-500">
@@ -81,7 +81,7 @@ function CardForm({ card, onDone }: { card: Product; onDone: () => void }) {
             {CARD_MESSAGE_MAX - message.length} left
           </span>
         </label>
-        <button type="submit" className={outlineButton}>
+        <button type="submit" className={solidButton}>
           Use This Card
         </button>
       </form>

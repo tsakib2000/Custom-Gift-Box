@@ -37,7 +37,7 @@ export default function BoxStep() {
       </StepHeader>
 
       {catalog.boxes.length === 0 && (
-        <p className="text-center text-[#8a7560]">Our boxes are coming soon.</p>
+        <p className="text-center text-[#6b5847]">Our boxes are coming soon.</p>
       )}
 
       {categoryOrder.map((category) => {
@@ -46,10 +46,10 @@ export default function BoxStep() {
 
         return (
           <section key={category} className="mb-16 last:mb-0">
-            <h2 className="text-2xl font-light tracking-wide text-[#2c2420] sm:text-3xl">
+            <h2 className="text-2xl text-[#2c2420] sm:text-3xl">
               {category}
             </h2>
-            <p className="mt-2 mb-8 max-w-2xl text-sm leading-relaxed text-[#8a7560] sm:text-base">
+            <p className="mt-2 mb-8 max-w-2xl text-sm leading-relaxed text-[#6b5847] sm:text-base">
               {categoryDescriptions[category]}
             </p>
 
@@ -61,7 +61,7 @@ export default function BoxStep() {
                 return (
                   <li key={box.id} className="group flex flex-col gap-4">
                     <div
-                      className={`relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f5f3f0] ${chosen ? "ring-2 ring-[#8a7560]" : ""}`}
+                      className={`relative aspect-square w-full overflow-hidden rounded-lg bg-[#f5f3f0] ${chosen ? "ring-2 ring-[#8a7560]" : ""}`}
                     >
                       <ProductImage
                         image={box.featuredImage}
@@ -70,21 +70,21 @@ export default function BoxStep() {
                       />
                     </div>
                     <div className="px-1">
-                      <h3 className="text-[17px] font-light tracking-wide text-[#2c2420]">
+                      <h3 className="text-base text-[#2c2420]">
                         {box.title}
                       </h3>
                       {Number.isFinite(capacity) && (
-                        <p className="text-xs text-[#8a7560]">Holds {capacity} spaces</p>
+                        <p className="text-xs text-[#6b5847]">Holds {capacity} spaces</p>
                       )}
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                      <span className="text-lg font-light text-[#2c2420]">
+                      <span className="text-lg text-[#2c2420]">
                         {getDisplayPrice(box)}
                       </span>
                       {!box.availableForSale ? (
-                        <span className="text-sm text-[#a89880]">Sold out</span>
+                        <span className="text-sm text-[#7a6856]">Sold out</span>
                       ) : tooSmall && !chosen ? (
-                        <span className="text-sm text-[#a89880]">Too small for your gifts</span>
+                        <span className="text-sm text-[#7a6856]">Too small for your gifts</span>
                       ) : (
                         <BoxModal box={box} chosen={chosen} />
                       )}

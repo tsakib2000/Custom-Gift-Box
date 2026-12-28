@@ -7,9 +7,21 @@ export const STEPS = [
   { href: "/custom-box/review", label: "Review" },
 ] as const;
 
-/** Items and card need a box; review needs a card too. */
+/** What to tell visitors when a step has nothing chosen yet. */
+export const STEP_HINTS = [
+  "Choose a box to continue.",
+  "Add at least one gift to continue.",
+  "Choose a card to continue.",
+] as const;
+
+/** Index of the first step with nothing chosen, or the review step when all are done. */
+export function getFirstOpenStep({ box, gifts, card }: GiftBox): number {
+  if (!box) return 0;
+  if (gifts.length === 0) return 1;
+  return card ? 3 : 2;
+}
+
+/** A step opens once every step before it has something chosen. */
 export function canOpenStep(index: number, giftBox: GiftBox): boolean {
-  if (index === 0) return true;
-  if (!giftBox.box) return false;
-  return index < 3 || giftBox.card !== null;
+  return index <= getFirstOpenStep(giftBox);
 }

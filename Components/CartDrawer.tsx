@@ -33,7 +33,6 @@ export function CartDrawer() {
   const cart = useCart((state) => state.cart);
   const signedIn = useAuth((state) => state.customer !== null);
   const pending = useCart((state) => state.pending > 0);
-  const message = useCart((state) => state.message);
   const loadCart = useCart((state) => state.loadCart);
   const isOpen = useCart((state) => state.isOpen);
   const openCart = useCart((state) => state.openCart);
@@ -65,30 +64,30 @@ export function CartDrawer() {
   return (
     <Drawer state={state}>
       <Button
-        className="text-white bg-transparent p-0 flex items-center gap-1.5"
+        className="h-auto min-w-0 bg-transparent p-0 text-base font-normal text-inherit flex items-center gap-1.5"
         aria-label={`Cart with ${count} items`}
       >
         Cart
         {count > 0 && (
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold text-[#2c2420]">
+          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-current px-1.5 text-xs font-medium">
             {count}
           </span>
         )}
       </Button>
       <Drawer.Backdrop>
         <Drawer.Content placement="right">
-          <Drawer.Dialog className="bg-[#faf8f2] text-[#2c2420]">
+          <Drawer.Dialog className="bg-white text-[#2c2420]">
             <Drawer.Header className="border-b border-[#e8e0d6]">
               <Drawer.Heading className="text-[#2c2420]">
                 Your Cart{" "}
                 {count > 0 && (
-                  <span className="text-sm font-normal text-[#8a7560]">
+                  <span className="text-sm font-normal text-[#6b5847]">
                     ({count} {count === 1 ? "item" : "items"})
                   </span>
                 )}
               </Drawer.Heading>
               <Drawer.CloseTrigger
-                className="p-2 rounded-full text-[#a89880] hover:text-[#2c2420] hover:bg-[#f0ebe3] transition-colors cursor-pointer"
+                className="p-2 rounded-full text-[#7a6856] hover:text-[#2c2420] hover:bg-[#f0ebe3] transition-colors cursor-pointer"
                 aria-label="Close cart"
               >
                 <X size={16} />
@@ -96,18 +95,10 @@ export function CartDrawer() {
             </Drawer.Header>
 
             <Drawer.Body aria-busy={pending}>
-              {message && (
-                <p
-                  role="alert"
-                  className="mb-4 rounded-lg border border-[#e2b8b3] bg-[#fbf1ef] px-3.5 py-2.5 text-sm text-[#b4534a]"
-                >
-                  {message}
-                </p>
-              )}
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
                   <ShoppingBag size={32} className="text-[#c4b8a8]" strokeWidth={1.4} />
-                  <p className="text-sm text-[#8a7560]">{pending ? "Updating your cart…" : "Your cart is empty."}</p>
+                  <p className="text-sm text-[#6b5847]">{pending ? "Updating your cart…" : "Your cart is empty."}</p>
                 </div>
               ) : (
                 <ul className="grid gap-4">
@@ -123,7 +114,7 @@ export function CartDrawer() {
                   {singles.map((item) => (
                     <li
                       key={item.id}
-                      className="flex gap-4 rounded-xl border border-[#e8e0d6] bg-white p-3"
+                      className="flex gap-4 border-b border-[#eee6dc] pb-4"
                     >
                       <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#f5f3f0]">
                         {item.merchandise.image ? (
@@ -149,12 +140,12 @@ export function CartDrawer() {
                             </h3>
                             {/* Shopify's name for the only variant of a product */}
                             {item.merchandise.title !== "Default Title" && (
-                              <p className="text-xs text-[#8a7560]">
+                              <p className="text-xs text-[#6b5847]">
                                 {item.merchandise.title}
                               </p>
                             )}
                             {item.attributes.map(({ key, value }) => (
-                              <p key={key} className="text-xs text-[#8a7560]">
+                              <p key={key} className="text-xs text-[#6b5847]">
                                 {key}: {value}
                               </p>
                             ))}
@@ -178,7 +169,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 setQuantity(item.id, item.quantity - 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#8a7560] transition hover:bg-[#f0ebe3] disabled:opacity-50"
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#6b5847] transition hover:bg-[#f0ebe3] disabled:opacity-50"
                               aria-label="Decrease quantity"
                             >
                               <Minus size={12} />
@@ -192,7 +183,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 setQuantity(item.id, item.quantity + 1)
                               }
-                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#8a7560] transition hover:bg-[#f0ebe3] disabled:opacity-50"
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-[#6b5847] transition hover:bg-[#f0ebe3] disabled:opacity-50"
                               aria-label="Increase quantity"
                             >
                               <Plus size={12} />
@@ -213,14 +204,14 @@ export function CartDrawer() {
               {cart && items.length > 0 && (
                 <div className="grid w-full gap-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs uppercase tracking-[0.14em] text-[#8a7560]">
+                    <span className="text-xs text-[#6b5847]">
                       Subtotal
                     </span>
-                    <span className="text-lg font-light text-[#2c2420]">
+                    <span className="text-lg text-[#2c2420]">
                       {formatMoney(cart.cost.subtotalAmount)}
                     </span>
                   </div>
-                  <p className="text-xs text-[#a89880]">
+                  <p className="text-xs text-[#7a6856]">
                     Shipping and taxes calculated at checkout.
                   </p>
                   <div className="grid grid-cols-[auto_1fr] gap-3">
@@ -228,13 +219,13 @@ export function CartDrawer() {
                       type="button"
                       disabled={pending}
                       onClick={clearCart}
-                      className="rounded-full border border-[#d8cfc5] px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#8a7560] transition hover:bg-[#f0ebe3] cursor-pointer disabled:opacity-50"
+                      className="rounded-full border border-[#d8cfc5] px-5 py-2.5 text-sm text-[#6b5847] transition hover:bg-[#f0ebe3] cursor-pointer disabled:opacity-50"
                     >
                       Clear
                     </button>
                     <a
                       href={signedIn ? withSignIn(cart.checkoutUrl) : cart.checkoutUrl}
-                      className="rounded-full bg-[#2c2420] px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#8a7560]"
+                      className="rounded-full bg-[#2c2420] px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#5c4a3d]"
                     >
                       Checkout
                     </a>

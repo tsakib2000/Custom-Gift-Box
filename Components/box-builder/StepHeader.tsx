@@ -7,10 +7,10 @@ export default function StepHeader({
 }) {
   return (
     <div className="mb-12 text-center">
-      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-wide text-[#2c2420]">
+      <h1 className="text-3xl sm:text-4xl lg:text-5xl text-[#2c2420]">
         {title}
       </h1>
-      <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#8a7560]">
+      <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#6b5847]">
         {children}
       </p>
     </div>

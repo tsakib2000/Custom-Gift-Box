@@ -1,4 +1,5 @@
 import { Minus, Plus } from "lucide-react";
+import { notifyWarning } from "@/lib/notify";
 
 interface QuantityControlProps {
   label: string;
@@ -14,7 +15,7 @@ export default function QuantityControl({
   onChange,
 }: QuantityControlProps) {
   const button =
-    "flex h-8 w-8 items-center justify-center rounded-full text-[#8a7560] transition enabled:hover:bg-[#f0ebe3] enabled:cursor-pointer disabled:opacity-40";
+    "flex h-8 w-8 items-center justify-center rounded-full text-[#6b5847] transition hover:bg-[#f0ebe3] cursor-pointer aria-disabled:opacity-40";
   return (
     <div className="flex items-center gap-1 rounded-full border border-[#d8cfc5] bg-white">
       <button
@@ -28,8 +29,12 @@ export default function QuantityControl({
       <span className="min-w-5 text-center text-sm text-[#2c2420]">{quantity}</span>
       <button
         type="button"
-        disabled={!canIncrease}
-        onClick={() => onChange(quantity + 1)}
+        aria-disabled={!canIncrease}
+        onClick={() =>
+          canIncrease
+            ? onChange(quantity + 1)
+            : notifyWarning(`There isn't enough space in the box for another ${label}.`)
+        }
         className={button}
         aria-label={`One more ${label}`}
       >

@@ -2,6 +2,7 @@
 
 import { Button, Modal, type UseOverlayStateReturn } from "@heroui/react";
 import { X } from "lucide-react";
+import { outlineButton } from "./styles";
 
 interface CustomizeModalProps {
   state: UseOverlayStateReturn;
@@ -42,10 +43,7 @@ export default function CustomizeModal({
 }: CustomizeModalProps) {
   return (
     <Modal state={state}>
-      <Button
-        variant="secondary"
-        className="rounded-xl bg-[#e4deda] px-4 py-2 text-sm font-medium text-[#2c2420] transition-colors hover:bg-[#d5ceca]"
-      >
+      <Button variant="secondary" className={outlineButton}>
         {trigger}
       </Button>
       <Modal.Backdrop variant="blur">

@@ -9,6 +9,7 @@ import { formatMoney, getDisplayPrice } from "@/lib/shopify/display";
 import { useBuilder } from "./BuilderProvider";
 import { FONT_CLASSES } from "./fonts";
 import QuantityControl from "./QuantityControl";
+import SmallerBoxTip from "./SmallerBoxTip";
 import StepHeader from "./StepHeader";
 import { solidButton } from "./styles";
 
@@ -22,15 +23,15 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-[#e8e0d6] bg-white p-5">
+    <section className="rounded-lg border border-[#e8e0d6] bg-white p-5">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-xs font-semibold tracking-[0.14em] text-[#8a7560] uppercase">
+        <h2 className="text-xs font-semibold text-[#6b5847]">
           {title}
         </h2>
         <Link
           href={href}
           aria-label={`Change ${title.toLowerCase()}`}
-          className="text-xs text-[#8a7560] underline underline-offset-4"
+          className="text-xs text-[#6b5847] underline underline-offset-4"
         >
           Change
         </Link>
@@ -51,7 +52,7 @@ export default function ReviewStep() {
   const addGiftBox = useCart((state) => state.addGiftBox);
   const pending = useCart((state) => state.pending > 0);
 
-  // StepGuard only renders this step once both are chosen.
+  // StepGuard only renders this step once everything is chosen.
   if (!box || !card || !giftBox.box || !giftBox.card) return null;
 
   const draft: GiftBoxDraft = { box, gifts, card };
@@ -73,6 +74,8 @@ export default function ReviewStep() {
         Check everything looks right, then add it to your cart.
       </StepHeader>
 
+      <SmallerBoxTip />
+
       <div className="mx-auto grid max-w-2xl gap-4">
         <Section title="Box" href="/custom-box">
           <div className="flex justify-between gap-4 text-[#2c2420]">
@@ -80,16 +83,13 @@ export default function ReviewStep() {
             <p>{getDisplayPrice(giftBox.box)}</p>
           </div>
           {box.text && (
-            <p className={`mt-2 text-2xl break-words text-[#8a7560] ${FONT_CLASSES[box.font]}`}>
+            <p className={`mt-2 text-2xl break-words text-[#6b5847] ${FONT_CLASSES[box.font]}`}>
               {box.text}
             </p>
           )}
         </Section>
 
         <Section title="Gifts" href="/custom-box/items">
-          {giftBox.gifts.length === 0 && (
-            <p className="text-sm text-[#8a7560]">No gifts yet. Your box will arrive empty.</p>
-          )}
           <ul className="grid gap-3">
             {giftBox.gifts.map(({ product, variant, quantity }) => (
               <li
@@ -122,7 +122,7 @@ export default function ReviewStep() {
             <p>{giftBox.card.title}</p>
             <p>{getDisplayPrice(giftBox.card)}</p>
           </div>
-          <div className="mt-2 grid gap-1 text-sm break-words text-[#8a7560]">
+          <div className="mt-2 grid gap-1 text-sm break-words text-[#6b5847]">
             {card.to && <p>To: {card.to}</p>}
             {card.message && <p className="whitespace-pre-wrap">{card.message}</p>}
             {card.from && <p>From: {card.from}</p>}

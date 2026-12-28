@@ -10,6 +10,7 @@ import {
 } from "@/app/actions/cart";
 import { loadCustomerAction } from "@/app/actions/customer";
 import type { GiftBoxDraft } from "@/lib/gift-box";
+import { notifyError, notifyWarning } from "@/lib/notify";
 import type { Cart, Customer } from "@/lib/shopify/types";
 
 type ThemeState = {
@@ -44,8 +45,6 @@ type CartState = {
   isOpen: boolean;
   /** Number of cart requests in progress. */
   pending: number;
-  /** An error or a stock warning to show in the cart. */
-  message: string | null;
   // These resolve to false when the cart couldn't be changed.
   loadCart: () => Promise<boolean>;
   addItem: (variantId: string) => Promise<boolean>;
@@ -61,7 +60,7 @@ export const useCart = create<CartState>()((set) => {
   async function request(
     action: () => Promise<CartActionResult>,
   ): Promise<boolean> {
-    set((state) => ({ pending: state.pending + 1, message: null }));
+    set((state) => ({ pending: state.pending + 1 }));
     let result: CartActionResult;
     try {
       result = await action();
@@ -73,16 +72,17 @@ export const useCart = create<CartState>()((set) => {
     set((state) => ({
       pending: state.pending - 1,
       cart: result.cart === undefined ? state.cart : result.cart,
-      message: result.message ?? null,
     }));
-    return result.cart !== undefined;
+    const changed = result.cart !== undefined;
+    // With a cart it is a note from Shopify, such as low stock. Without one it failed.
+    if (result.message) (changed ? notifyWarning : notifyError)(result.message);
+    return changed;
   }
 
   return {
     cart: null,
     isOpen: false,
     pending: 0,
-    message: null,
     loadCart: () => request(loadCartAction),
     addItem: (variantId) => {
       set({ isOpen: true });

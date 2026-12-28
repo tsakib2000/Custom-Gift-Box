@@ -22,7 +22,7 @@ export default function CartGiftBox({
   return (
     <li className="rounded-xl border border-[#e8e0d6] bg-white p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold tracking-[0.14em] text-[#8a7560] uppercase">
+        <h3 className="text-xs font-semibold text-[#6b5847]">
           Gift box {code}
         </h3>
         <button
@@ -49,7 +49,7 @@ export default function CartGiftBox({
             {line.attributes
               .filter(({ key }) => key !== GIFT_BOX_KEY)
               .map(({ key, value }) => (
-                <p key={key} className="line-clamp-2 text-xs break-words text-[#8a7560]">
+                <p key={key} className="line-clamp-2 text-xs break-words text-[#6b5847]">
                   {key}: {value}
                 </p>
               ))}
